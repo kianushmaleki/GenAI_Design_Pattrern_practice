@@ -1,0 +1,167 @@
+Financial Policy Guidelines and Example
+========================================
+
+Financial policies clarify the roles, authority, and responsibilities for essential financial
+management activities and decisions. Developing and adopting a written financial policy is a
+valuable practice for any nonprofit organization, no matter how small or large. In the absence
+of an adopted policy, staff and board members are likely to operate under a set of assumptions
+that may or may not be accurate or productive. Even though there may be occasional deficits or
+periods of tight cash flow, the following guidelines and example can help ensure your
+organization remains financially healthy over the long term.
+
+
+5 Essentials for Financial Policies
+-------------------------------------
+
+The purpose of a financial policy is to describe and document how the board wants financial
+management activities to be carried out. Every financial policy needs to address five areas:
+
+  1. Assignment of authority for necessary and regular financial actions and decisions, which
+     may include delegation of some authority to staff leaders
+  2. Policy statement on conflicts of interest or insider transactions
+  3. Clear authority to spend funds, including approval, check signing, and payroll
+  4. Clear assignment of authority to enter into contracts
+  5. Clear responsibility for maintaining accurate financial records
+
+
+Developing and Approving a Financial Policy
+---------------------------------------------
+
+This example financial policy is intended to be short and simple to address some of the basic
+elements of a good policy. Some nonprofits develop more comprehensive and detailed policies
+that incorporate more specific responsibilities. The most important action is to create and
+adopt a policy that meets your organization's needs.
+
+Steps to make the policy as effective as possible:
+
+  1. Discuss policy needs with your treasurer and finance or executive committee
+  2. Conduct an informal risk assessment
+  3. Draft the financial policy, followed by review and discussion by staff and board leadership
+  4. Present to the board for adoption
+  5. Train staff on policy
+  6. Review at least bi-annually
+
+
+Considerations When Starting with a Policy Template
+------------------------------------------------------
+
+No example will be an exact fit for your organization. Never adopt a policy without a thorough
+review and consideration of the risks, operations, and structure of your organization.
+
+
+Nonprofit Financial Policy Example: Family Advocacy Network (FAN)
+===================================================================
+
+Philosophy
+----------
+
+The purpose of financial management in the operation of all FAN activities is to fulfill the
+organization's mission in the most effective and efficient manner and to remain accountable to
+stakeholders, including clients, partners, funders, employees, and the community. FAN commits
+to providing accurate and complete financial data for internal and external use by the Executive
+Director and the Board of Directors.
+
+
+Authority
+---------
+
+The Board of Directors is ultimately responsible for the financial management of all activities.
+The Treasurer is authorized to act on the Board's behalf on financial matters when action is
+required in advance of a Board meeting.
+
+  - The Executive Director is responsible for the day-to-day financial management of the
+    organization. The Board authorizes the Executive Director to hire and supervise staff and
+    independent consultants, pay bills, receive funds, and maintain bank accounts.
+  - The Executive Director is authorized to sign checks up to $2,500. Checks for amounts
+    greater than $2,500 shall require the signature of the Treasurer or Board Chair.
+  - The Executive Director is authorized to enter into contracts for activities approved by the
+    Board as part of budgets or plans. The Board must authorize any contracts outside these
+    parameters and all contracts with a financial value greater than $15,000.
+  - The Executive Director is authorized to manage expenses within the parameters of the overall
+    approved budget, reporting to the Finance Committee on variances and the reasons for them.
+  - The Board of Directors must approve any use of the board-designated cash reserve fund.
+
+
+Responsibilities
+----------------
+
+The Executive Director shall:
+
+  - Account for donor-restricted and board-designated funds separately from general operating
+    funds, and clearly define the restrictions applicable to these funds.
+  - Report the financial results of FAN operations per the schedule established by the Finance
+    Committee, but at least quarterly.
+  - Pay all obligations and file required reports in a timely manner.
+  - Make no contractual commitment for bank loans, corporate credit cards, or real estate leases
+    or purchases without specific Board approval.
+  - Record fixed assets with purchase prices greater than $500 as capital assets in accounting
+    records.
+  - Limit depreciation of capital assets to no more than five years for furniture and equipment,
+    or three years for computer and other technology equipment.
+  - Limit vendor credit accounts to prudent and necessary levels.
+  - Obtain competitive bids for items or services costing in excess of $5,000 per unit.
+    Selection will be based on cost, service, and other elements of the contract. FAN may award
+    the bid to any provider and is not required to accept the lowest-cost proposal.
+
+The Board of Directors shall:
+
+  - Review financial reports at each board meeting.
+  - Provide adequate training to members to enable each member to fulfill their financial
+    oversight role.
+
+
+Financial Transactions with Insiders
+--------------------------------------
+
+No advances of funds to employees, officers, or directors are authorized. Direct and necessary
+expenses, including travel for meetings and other activities related to carrying out
+responsibilities, shall be reimbursed.
+
+FAN shall not borrow funds from any employee, officer, or director without specific
+authorization from the Board of Directors.
+
+
+Budget
+------
+
+To ensure that planned activities minimize the risk of financial jeopardy and align with
+board-approved priorities, long-range goals, and five-year objectives, the Executive Director
+shall:
+
+  - Submit operating and capital budgets to the Finance Committee in time for reasonable Board
+    approval prior to each fiscal year.
+  - Use responsible assumptions and projections, with the general goal of an unrestricted
+    surplus.
+
+
+Gift Acceptance
+---------------
+
+FAN will accept stock or other negotiable instruments as a vehicle for donors to transfer assets
+to the organization. Transfer and recording of asset value shall be done in a consistent manner
+and in compliance with accounting standards. The Executive Director shall sell any stock donated
+to the organization immediately upon receipt.
+
+FAN shall accept contributions of goods or services other than cash that are related to FAN
+programs and operations. Any other non-cash contributions must be reviewed and approved by the
+Board of Directors before acceptance.
+
+
+Asset Protection
+----------------
+
+To ensure that FAN's assets are adequately protected and maintained, the Executive Director
+shall:
+
+  - Insure against theft, casualty losses, and liability losses to Board members, staff, or the
+    organization, at levels determined in consultation with suitable professional resources.
+  - Plan and carry out suitable protection and maintenance of property, buildings, and equipment.
+  - Avoid actions that would expose the organization, its board, or its staff to claims of
+    liability.
+  - Protect intellectual property, information, and files from unauthorized access, tampering,
+    loss, or significant damage.
+  - Receive, process, and disburse funds under controls sufficient to maintain basic segregation
+    of duties to protect bank accounts, income receipts, and payments.
+
+
+Source: Propel Nonprofits (propelnonprofits.org)

@@ -1,0 +1,114 @@
+import os
+import torch
+import numpy as np
+from dotenv import load_dotenv
+from transformers import pipeline, LogitsProcessorList
+from transformers.generation.logits_process import LogitsProcessor, LOGITS_PROCESSOR_INPUTS_DOCSTRING
+from transformers.utils import add_start_docstrings
+
+# --- 1. Setup Environment ---
+MODEL_ID = "meta-llama/Llama-3.2-3B-Instruct"
+
+# --- 2. Load Word Lists ---
+with open("banned_phrases.txt") as ifp:
+    banned_phrases = set(line.strip().lower() for line in ifp.readlines())
+
+with open("desired_phrases.txt") as ifp:
+    desired_phrases = set(line.strip().lower() for line in ifp.readlines())
+
+# --- 3. Scoring Functions ---
+def evaluate(descr: str, positives, negatives) -> int:
+    descr = descr.lower()
+    num_positive = np.sum([1 for phrase in positives if phrase in descr])
+    num_negative = np.sum([1 for phrase in negatives if phrase in descr])
+    return int(num_positive - num_negative)
+
+def evaluate_verbose(descr: str, positives, negatives) -> int:
+    descr = descr.lower()
+    num_positive = num_negative = 0
+    for phrase in positives:
+        if phrase in descr:
+            num_positive += 1
+            print(f"Good: {phrase}")
+    for phrase in negatives:
+        if phrase in descr:
+            num_negative += 1
+            print(f"Bad: {phrase}")
+    print(f"Summary -> Good: {num_positive}   Bad: {num_negative}")
+    return num_positive - num_negative
+
+# --- 4. Initialize Pipeline ---
+pipe = pipeline(
+    task="text-generation", 
+    model=MODEL_ID,
+    device_map="auto",
+    use_fast=True
+)
+
+# --- 5. Custom Logits Processor ---
+class BrandLogitsProcessor(LogitsProcessor):
+    def __init__(self, tokenizer, positives, negatives):
+        self.tokenizer = tokenizer
+        self.positives = positives
+        self.negatives = negatives
+    
+    ## Prepends the standard logits processor input/output docstring to this method's documentation
+    #@add_start_docstrings(LOGITS_PROCESSOR_INPUTS_DOCSTRING)
+    def __call__(self, input_ids: torch.LongTensor, input_logits: torch.FloatTensor) -> torch.FloatTensor:
+        output_logits = input_logits.clone()
+        num_matches = [0] * len(input_ids)
+        
+        for idx, seq in enumerate(input_ids):
+            decoded = self.tokenizer.decode(seq)
+            num_matches[idx] = evaluate(decoded, self.positives, self.negatives)
+        
+        max_matches = np.max(num_matches)
+          
+        # Mask out sequences that don't match the maximum score
+        for idx in range(len(input_ids)):
+            if num_matches[idx] != max_matches:
+                output_logits[idx] = -10000
+                  
+        return output_logits
+
+# --- 6. Generation Functions ---
+def generate_description(item: str, use_logits: bool = False) -> str:
+    system_prompt = """You are a product marketer for a company that makes nutrition supplements. 
+    Balance your product descriptions to attract customers, optimize SEO, and stay within accurate advertising guidelines. 
+    Product descriptions have to be 3-5 sentences. Provide only the product description with no preamble."""
+    
+    user_prompt = f"Write a product description for a {item}."
+
+    input_message = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt}   
+    ]
+    
+    gen_args = {
+        "max_new_tokens": 512,
+        "pad_token_id": pipe.tokenizer.eos_token_id,
+        "return_full_text": False
+    }
+
+    if use_logits:
+        brand_processor = BrandLogitsProcessor(pipe.tokenizer, desired_phrases, banned_phrases)
+        gen_args["logits_processor"] = LogitsProcessorList([brand_processor])
+        gen_args["do_sample"] = True
+        gen_args["num_beams"] = 10
+    
+    results = pipe(input_message, **gen_args)
+    # Correct extraction for Llama-3 Instruct pipeline format
+    return results[0]['generated_text'].strip()
+
+# --- 7. Execution ---
+print("Running Baseline Generation...")
+prod_v1 = generate_description("protein drink", use_logits=False)
+print(f"\nResult V1:\n{prod_v1}")
+evaluate_verbose(prod_v1, desired_phrases, banned_phrases)
+
+print("\n" + "="*50 + "\n")
+
+print("Running Logits-Processed Generation...")
+prod_v2 = generate_description("protein drink", use_logits=True)
+print(f"\nResult V2:\n{prod_v2}")
+evaluate_verbose(prod_v2, desired_phrases, banned_phrases)
